@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Tempelkan Objek</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- Preview -->
+  <section class="sec">
+    <h3><i data-icon="eye"></i>Preview</h3>
+    <div class="card">
+      <div class="pad btn-row">
+        <button id="btnApply" type="button" class="btn grow"><i data-icon="check"></i>Terapkan</button>
+        <button id="btnCancel" type="button" class="btn grow"><i data-icon="undo"></i>Batal</button>
+      </div>
+      <div class="row">
+        <span>Live Preview</span>
+        <label class="switch"><input id="live" type="checkbox"><span class="track"></span></label>
+      </div>
+      <div id="status" class="status hidden"></div>
+    </div>
+  </section>
+
+  <!-- Dokumen -->
+  <section class="sec">
+    <h3><i data-icon="file"></i>Dokumen</h3>
+    <div class="card">
+      <div class="row doc">
+        <div class="doc-txt">
+          <div id="docName" class="doc-name">–</div>
+          <div id="docSel" class="doc-sel"></div>
+        </div>
+        <button id="btnRefresh" type="button" class="btn sm"><i data-icon="refresh"></i>Refresh</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mode -->
+  <section class="sec">
+    <h3><i data-icon="layers"></i>Mode</h3>
+    <div class="card pad stack">
+      <div id="segMode"></div>
+      <div id="modeHint" class="hint"></div>
+    </div>
+  </section>
+
+  <!-- Arah -->
+  <section class="sec">
+    <h3><i data-icon="arrows"></i>Arah Penempelan</h3>
+    <div class="card pad stack">
+      <div id="segDir"></div>
+      <div>
+        <div class="lbl">Tumpuk ke</div>
+        <div id="segGrowth"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Jarak -->
+  <section class="sec">
+    <h3><i data-icon="ruler"></i>Jarak Antar Objek</h3>
+    <div class="card pad stack">
+      <div>
+        <div class="lbl">Gap</div>
+        <div class="inline">
+          <div class="field plain grow"><input id="gap" type="text" inputmode="decimal" spellcheck="false"></div>
+          <div id="ddUnit" class="dd"></div>
+        </div>
+      </div>
+      <div class="hint">0 = menempel penuh, boleh angka negatif untuk overlap. Jika satuan default salah tebak, ganti manual di dropdown.</div>
+      <div>
+        <label class="lbl" for="scale">Skala Dokumen</label>
+        <div class="field plain"><input id="scale" type="text" inputmode="decimal" spellcheck="false"></div>
+        <div class="hint" style="margin-top:5px">Isi 10 jika File &gt; Document Setup &gt; Scale = 1:10, dst.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Array -->
+  <section id="secArray" class="sec">
+    <h3><i data-icon="copy"></i>Duplikasi (Array)</h3>
+    <div class="card pad stack">
+      <div>
+        <label class="lbl" for="count">Jumlah Total (termasuk objek asli)</label>
+        <div class="field plain"><input id="count" type="text" inputmode="numeric" spellcheck="false"></div>
+      </div>
+      <div class="hint">Contoh: isi 5 → objek asli + 4 duplikat, berjajar rapi.</div>
+    </div>
+  </section>
+
+  <!-- Urutan (Tempelkan) -->
+  <section id="secOrder" class="sec">
+    <h3><i data-icon="list"></i>Urutan Objek</h3>
+    <div class="card">
+      <div class="pad"><div id="segOrder"></div></div>
+      <div class="row">
+        <span>Balik urutan (reverse)</span>
+        <label class="switch"><input id="reverse" type="checkbox"><span class="track"></span></label>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ratakan (Tempelkan) -->
+  <section id="secPerp" class="sec">
+    <h3><i data-icon="sliders"></i>Ratakan Sumbu Lainnya</h3>
+    <div class="card pad stack">
+      <div id="ddPerp" class="dd"></div>
+    </div>
+  </section>
+
+</div>
+<script src="js/main.js"></script>
+</body>
+</html>
